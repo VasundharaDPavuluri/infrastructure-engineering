@@ -374,58 +374,7 @@ Therefore, `640` means owner can read and write, group can read, and others have
 | `free -h` | Check memory usage |
 | `nproc` | Check available processing units |
 
-## 10. Common Mistakes and Learnings
-
-### Mistake 1: Incorrect command
-
-Executed:
-```bash
-pwdc
-```
-
-Result: Command not found.
-
-Correct command:
-```bash
-pwd
-```
-
-### Mistake 2: Using cat on a directory
-
-Executed:
-```bash
-cat /etc
-```
-
-Result:
-```text
-cat: /etc: Is a directory
-```
-
-Correct approach:
-
-```bash
-ls /etc
-```
-
-Use `cat` when reading a file, not listing a directory.
-
-### Mistake 3: Understanding hidden files
-
-Executed:
-```bash
-ls -la
-```
-
-Observed:
-- `.bashrc`
-- `.profile`
-- `.bash_logout`
-- `.ssh`
-
-Files beginning with `.` are hidden by default when using `ls`.
-
-## 11. Interview Revision Questions
+## 10. Interview Revision Questions
 
 **Q1. What is Linux?**
 
@@ -498,6 +447,145 @@ Completed practical activities:
 
 ---
 
-**Day 01 Status: Linux Fundamentals and Basic File Operations – Completed**
+# Day 01 – Linux Fundamentals
 
-**Next:** Linux Administration – Users, Groups, Ownership, Permissions, Processes and Services.
+## Overview
+
+This module covers Linux fundamentals and essential system administration skills required for Infrastructure Engineering and DevOps roles.
+
+The hands-on exercises were performed on an Ubuntu 24.04 LTS EC2 instance hosted on AWS.
+
+## Learning Objectives
+
+- Understand Linux architecture and the command-line environment.
+- Navigate the Linux filesystem.
+- Work with files and directories.
+- Explore Linux system logs.
+- Understand users, groups and permissions.
+- Learn process and service management.
+- Practise essential Linux troubleshooting commands.
+
+## Lab Environment
+
+| Component | Details |
+|---|---|
+| Cloud Provider | AWS |
+| Compute | Amazon EC2 |
+| Operating System | Ubuntu Server 24.04 LTS |
+| Instance Type | t3.micro |
+| Architecture | x86_64 |
+| CPU | 2 vCPU |
+| Memory | Approximately 909 MiB |
+| Root Filesystem | 20 GiB gp3 |
+| Default User | ubuntu |
+| Shell | Bash |
+
+*Note: Instance resource availability can vary depending on system usage.*
+
+## Topics Covered
+
+### 1. Linux Environment Validation
+
+- Identify the current user.
+- Check hostname and working directory.
+- Identify the operating system and architecture.
+- Check CPU and memory information.
+- Inspect filesystem utilization.
+
+### 2. Linux Filesystem Navigation
+
+- Understand the Linux root directory (`/`).
+- Explore directories such as `/etc`, `/var`, `/home` and `/tmp`.
+- Navigate using `cd`, `pwd` and `ls`.
+- Understand hidden files and directory listings.
+
+### 3. File and Directory Management
+
+- Create files and directories.
+- Read file contents.
+- Copy, move and delete files.
+- Search for files using `find`.
+- Search file contents using `grep`.
+
+### 4. Linux Logs
+
+Explored the `/var/log` directory and identified common system log files:
+
+- `auth.log` – Authentication-related events.
+- `syslog` – General system activity.
+- `kern.log` – Kernel-related messages.
+- `cloud-init.log` – Cloud-init execution details.
+- `cloud-init-output.log` – Cloud-init command output.
+- `dpkg.log` – Package management activity.
+
+### 5. Linux Permissions
+
+Learned the basics of:
+
+- Read (`r`), write (`w`) and execute (`x`) permissions.
+- Owner, group and others.
+- Numeric permissions such as `640`, `644`, `755` and `770`.
+- `chmod` and `chown`.
+
+### 6. User and Group Management
+
+Studied commands for:
+
+- Creating users.
+- Creating groups.
+- Adding users to supplementary groups.
+- Checking user and group information.
+
+### 7. Process and Service Management
+
+Studied:
+
+- Process identification using PID.
+- Process monitoring using `ps` and `top`.
+- Process management using `pgrep` and `kill`.
+- Service management using `systemctl`.
+- Service troubleshooting using `journalctl`.
+
+## Hands-on Practice
+
+The following activities were performed:
+
+- Connected to an Ubuntu EC2 instance.
+- Validated the Linux environment.
+- Explored the root filesystem and `/var/log`.
+- Created a `linux-lab` directory.
+- Created and populated sample log and configuration files.
+- Copied and renamed files.
+- Searched file contents using `grep`.
+- Located files using `find`.
+- Changed file permissions using `chmod`.
+- Verified file permissions using `ls -l`.
+
+## Key Commands
+
+| Area | Commands |
+|---|---|
+| System information | `whoami`, `hostname`, `uname`, `nproc` |
+| Filesystem | `pwd`, `df`, `du`, `ls` |
+| Navigation | `cd`, `ls -la` |
+| File operations | `touch`, `cat`, `cp`, `mv`, `rm` |
+| Search | `grep`, `find` |
+| Permissions | `chmod`, `chown`, `umask` |
+| User management | `useradd`, `usermod`, `id`, `groups` |
+| Process management | `ps`, `top`, `pgrep`, `kill` |
+| Service management | `systemctl`, `journalctl` |
+
+## Repository Contents
+
+- [Commands.md](./Commands.md) – Linux commands, syntax and examples.
+- [interview-QnA.md](./interview-QnA.md) – Linux administration interview questions and answers.
+
+## Key Takeaways
+
+Linux fundamentals are essential for managing infrastructure and troubleshooting production environments.
+
+This module established a foundation in filesystem navigation, file management, permissions, users, processes, services and Linux system monitoring.
+
+-----------------
+
+
