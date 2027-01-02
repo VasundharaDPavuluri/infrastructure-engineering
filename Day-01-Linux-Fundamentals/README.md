@@ -9,7 +9,7 @@ Topics covered:
 - Linux directory structure
 - Filesystem navigation
 - File and directory operations
-- Searching and reading files
+- Searching and reading files 
 - Linux file permissions
 - Basic troubleshooting
 
